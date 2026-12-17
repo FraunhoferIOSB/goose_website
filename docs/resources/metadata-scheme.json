@@ -1,0 +1,257 @@
+{
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"$id": "https://example.com/product.schema.json",
+		"title": "SpecMetaData.json",
+		"description": "Specification of meta data for GOOSE dataset as json file to validate generated yaml files.",
+		"type": "object",
+		"info": {
+			"type": "object",
+			"properties": {
+			  "institution":      {"type": "string", "description": "Predefined tag for institution.", "enum": [ "IOSB", "TAS"] },
+			  "time_human":       {"type": "string", "description": "human-readable UTC creation time of file in format yyyy-mm-ddThh:mm:ss.ms." },
+			  "time_machine":     {"type": "int", "description": "UNIX epoch time stamp in nano seconds (example: 1585057783466825789); for start of sequence."},
+			  "data_spec_version":{"type": "string", "description": "version of data specification (current version: 0.2)"},
+			  "meta_data_spec_version": { "type": "string", "description": "version meta data specification (current version: 0.2)" },
+			  "sequence_version": { "type": "string", "description": "version number per sequence, semantic versioning (https://semver.org/lang/de/)" },
+			  "dataset_license":  { "type": "string", "description": "license of sequence of off-road dataset" },
+			  "software_info":    { "type": "string", "description": "for raw data, SW version on vehicle." },
+			  "software_version": { "type": "string", "description": "version OR git hash, can change within same setup with identical ROS topics."  }
+			},
+			"required": [ "institution", "time_human", "time_machine", "data_spec_version", "meta_data_spec_version", "sequence_version", "dataset_license", "software_info", "software_version" ]
+		 },
+		 "access_groups": {
+			"type": "object",
+			"properties": {
+			  "permission": { "type": "string", "description": "Full (admin) access or guest (read-only) access.", "enum": [ "admin", "guest" ] }
+			},
+			"required": [ "permission" ]
+		 },
+		 "setup": {
+			"type": "object",
+			"properties": {
+			  "uuid":             { "type": "string", "description": "uuid of hardware setup, highest hierarchy level."  },
+			  "name":             { "type": "string", "description": "name of hardware_setup." },
+			  "platform_name":    { "type": "string", "description": "e.g. MuCAR-3 platform for data capture, tags for platform and sensor setup.", "enum": ["MuCAR-3", "IOSB.Alice", "IOSB.Spot" ]},
+			  "platform_manufacturer": { "type": "string"},
+			  "platform_model":   { "type": "string", "description": "platform model" },
+			  "platform_description_link": { "type": "string", "description": "link to image with sensor location, coordinate systems, etc. for better understanding of platform and sensor setup." }
+			},
+			"required": [ "uuid", "name", "platform_name", "platform_manufacturer", "platform_model", "platform_description_link"]
+		 },
+		"scenario": {
+			"type": "object",
+			"properties": {
+			  "uuid":             { "type": "string", "description": "uuid of scenario, lowest hierarchy level." },
+			  "name":             { "type": "string", "description": "name of scenario" },
+			  "environment_tags": { "type": "array", "items": { "type": "string", "enum": ["urban", "forest", "grassland", "field", "mountainous", "coast", "flat", "snow layer" , "desert" , "marsh"] } },
+			  "environment_dynamics": { "type": "string", "description": "dynamic of the environment (dynamic objects, moving obstacles, etc.)", "enum": ["none", "low", "medium", "high" ] }
+			},
+			"required": [ "uuid", "name", "software_info", "software_version", "environment_tags", "environment_dynamics"]
+		 },
+		 "sequence": {
+			"type": "object",
+			"properties": {
+				"uuid":             { "type": "string", "description": "uuid of hardware_setup, highest hierarchy level."  },
+				"name":             { "type": "string", "description": "name of sequence."  },
+				"creation_time_utc": { "type": "string", "description": "UTC creation time of sequence." },
+				"description":      { "type": "string", "description": "Driving around streets on campus."},
+				"duration":         { "type": "float", "description": "Duration of the whole sequence in s." },
+				"distance":         { "type": "float", "description": "moved distance during sequence in m." },
+				"lat_starting_point_deg": { "type": "float", "description": "geo-coordinates of starting point in Lat in degree." },
+				"lon_starting_point_deg": { "type": "float", "description": "geo-coordinates of starting point in Lat, Lon in degree." },
+				"weather": {
+				  "cloudiness":     { "type": "string", "enum": ["none", "low", "medium", "high" ] },
+				  "precipitation":  { "type": "string", "enum": ["none", "low", "medium", "high" ] },
+				  "precipitation_deposits": { "type": "string", "description": "None means no puddles on the road, high means roads completely capped by rain.", "enum": ["none", "low", "medium", "high" ] },
+				  "wind_intensity": { "type": "string", "enum": ["none", "low", "medium", "high" ] },
+				  "road_humidity":  { "type": "string", "enum": ["none", "low", "medium", "high" ] },
+				  "fog":            { "type": "bool" },
+				  "snow":           { "type": "bool" }
+				}
+				},
+				"required": [ "uuid", "name", "creation_time_utc", "description", "duration", "distance", "lat_starting_point_deg", "lon_starting_point_deg", "cloudiness", "precipitation", "wind_intensity", "road_humidity", "fog", "snow" ]
+			},
+			"sensors": {
+			  "rotating_lidar": {
+				  "type": "object",
+				  "properties": {
+					"sensor_type":  { "type": "string", "description": "predefined tags, rotating 3D LiDAR sensor of type rotating_lidar." , "enum": [ "rotating_lidar", "solid_state_lidar", "merged_lidar", "area_scan_cam", "hyperspectral_cam", "imu", "gps", "radar"]},
+					"manufacturer": { "type": "string" },
+					"model":        { "type": "string" },
+					"ros_topics":   { "type": "string", "description": "ROS topics published by the sensor. " },
+					"freetext":     { "type": "string", "description": "e.g. diode 17 broken, potential disturbances due to moving sensor mounting points, etc." },
+					"time_stamp_accuracy": { "type": "float", "description": "expected accuracy of timestamps in s." },
+					"time_sync_method": { "type": "string", "description": "Ouster: Precision Time Protocol (PTP) sync on MuCAR-3; Velodyne: PPS sync with GPS NMEA msg (Velodyne starts to count at top of the hour and reports microseconds past top of the hour, sync to top of the hour when NMEA msg and PPS signal available.)" },
+					  "trigger_method":   { "type": "string", "description": "hardware, software" },
+					  "firmware_version": { "type": "string" },
+					  "frame_id":         { "type": "string", "description": "frame id of extrinsic calibration" },
+					  "capture_rate":     { "type": "float", "description": "in Hz" },
+					  "rings":            { "type": "int", "description": "number of rings" },
+					  "reflectance":      { "type": "string", "description": "reflectance / intensity: 10%@200m" },
+					  "frame_start_deg":  { "type": "float", "description": "acquisition parameters, start angle of acquisition in degrees" },
+					  "intrinsic_calib":  { "type": "string", "description": "Calibration parameters, Opt. intrinsic when UDP packets available: Link to intrinsic calib. file" },
+					  "fov_restriction_angle_start_deg": { "type": "float", "description": "Example: sensor mounted on the side of a vehicle, points on vehicle contour are not relevant." },
+					  "fov_restriction_angle_end_deg": { "type": "float", "description": "Example: sensor mounted on the side of a vehicle, points on vehicle contour are not relevant." },
+					  "fov_restriction_ring": { "type": "string", "description": "field of view restriction ring (to be filtered in postprocessing?)." }
+					},
+					"required": [ "sensor_type", "manufacturer", "model", "name", "time_stamp_accuracy", "time_sync_method", "trigger_method", "frame_id", "type", "capture_rate", "rings", "reflectance", "frame_start_deg" ]
+				 },
+				 "area_scan_cam": {
+					"type": "object",
+					 "properties": {
+						  "sensor_type":  { "type": "string", "description": "Predefined tags, area scan camera of type area_scan_cam." , "enum": [ "rotating_lidar", "solid_state_lidar", "merged_lidar", "area_scan_cam", "hyperspectral_cam", "imu", "gps", "radar" ]},
+						  "manufacturer": { "type": "string" },
+						  "model":        { "type": "string" },
+						  "ros_topics":   { "type": "string", "description": "ROS topics published by the sensor. " },
+						  "freetext":     { "type": "string", "description": "e.g. diode 17 broken, potential disturbances due to moving sensor mounting points, etc." },
+						  "time_stamp_accuracy": { "type": "float", "description": "expected accuracy of timestamps in s." },
+						  "time_sync_method": { "type": "string", "description": "Ouster: Precision Time Protocol (PTP) sync possible; Velodyne: PPS sync with GPS NMEA msg (Velodyne starts to count at the top of the hour and reports the elapsed time in microseconds past the top of the hour, sync to top of the hour when NMEA msg and PPS signal available.)" },
+						  "trigger_method":   { "type": "string", "description": "hardware, software" },
+						  "firmware_version": { "type": "string" },
+						  "frame_id":         { "type": "string", "description": "frame id of extrinsic calibration" },
+						  "capture_rate":     { "type": "float", "description": "in Hz" },
+						  "image_width":      { "type": "int", "description": "in pixels" },
+						  "image_height":     { "type": "int", "description": "in pixels" },
+						  "channel_number":   { "type": "int" },
+						  "channel_space":    { "type": "string", "description": "Channel space: RGB, GrayValue, Multi-/Hyperspectral." },
+						  "lens":             { "type": "string" },
+						  "max_exposure":     { "type": "float", "description": "maximum exposure time when using auto exposure" },
+						  "horizontal_fov_deg": { "type": "float", "description": "in degree" },
+						  "vertical_fov_deg":   { "type": "float", "description": "in degree" },
+						  "acquistion_mode":    { "type": "string", "description": "Static acquisition parameters camera_aravis.", "enum": [ "Continuous", "SingleFrame", "MultiFrame" ] },
+						  "acquisition_rate":   { "type": "float", "description": "Static acquisition parameters camera_aravis" },
+						  "trigger_mode":       { "type": "string", "description": "Static acquisition parameters camera_aravis.", "enum": [ "Off", "On" ] },
+						  "trigger_source":     { "type": "string", "description": "Static acquisition parameters camera_aravis.", "enum": [ "Software", "Line1", "Line2", "Line3", "Line4", "Line5" ] },
+						  "trigger_reference":  { "type": "string", "description": "Reference for trigger, e.g. roof-top LiDAR sensor, other camera, ..."},
+						  "sw_trigger_rate":    { "type": "float", "description": "Static acquisition parameters camera_aravis" },
+						  "optical_center_frame": { "type": "string", "description": "frame id of the camera (optical center of the camera, ref. for intrinsic camera calib.)" },
+						  "mtu":                  { "type": "int", "description": "max. transmission unit Ethernet" },
+						  "focus_position_m":     { "type": "float", "description": "Optional focus position, if available." }
+						},
+						"required": [ "sensor_type", "manufacturer", "model", "name", "time_stamp_accuracy", "time_sync_method", "trigger_method", "frame_id", "type", "capture_rate", "image_width", "image_height", "channel_number", "channel_space", "lens", "max_exposure", "horizontal_fov_deg", "vertical_fov_deg", "acquistion_mode", "acquistion_mode", "acquisition_rate", "trigger_mode", "trigger_source", "sw_trigger_rate", "optical_center_frame", "area_scan_cam_mtu" ]
+					},
+				   "hyperspectral_cam": {
+					   "type": "object",
+					   "properties": {
+						 "sensor_type":  { "type": "string", "description": "Predefined tags, hyperspectral_cam." , "enum": [ "rotating_lidar", "solid_state_lidar", "merged_lidar", "area_scan_cam", "hyperspectral_cam", "imu", "gps", "radar"]},
+						  "manufacturer": { "type": "string" },
+						  "model":        { "type": "string" },
+						  "ros_topics":   { "type": "string", "description": "ROS topics published by the sensor. " },
+						  "freetext":     { "type": "string", "description": "e.g. diode 17 broken, potential disturbances due to moving sensor mounting points, etc." },
+						  "time_stamp_accuracy": { "type": "float", "description": "expected accuracy of timestamps in s." },
+						  "time_sync_method": { "type": "string", "description": "Description of time sync method." },
+						  "trigger_method":   { "type": "string", "description": "hardware, software" },
+						  "firmware_version": { "type": "string" },
+						  "frame_id":         { "type": "string", "description": "frame id of extrinsic calibration" },
+						  "capture_rate":     { "type": "float", "description": "in Hz" },
+						  "image_width":      { "type": "int", "description": "in pixels" },
+						  "image_height":     { "type": "int", "description": "in pixels" },
+						  "channel_number":   { "type": "int" },
+						  "channel_space":    { "type": "string", "description": "Channel space: RGB, GrayValue, Multi-/Hyperspectral." },
+						  "lens":             { "type": "string" },
+						  "max_exposure":     { "type": "float", "description": "maximum exposure time when using auto exposure" },
+						  "horizontal_fov_deg": { "type": "float", "description": "in degree" },
+						  "vertical_fov_deg":   { "type": "float", "description": "in degree" },
+						  "acquistion_mode":    { "type": "string", "description": "Static acquisition parameters camera_aravis.", "enum": [ "Continuous", "SingleFrame", "MultiFrame" ] },
+						  "acquisition_rate":   { "type": "float", "description": "Static acquisition parameters camera_ravis" },
+						  "trigger_mode":       { "type": "string", "description": "Static acquisition parameters cameraravis.", "enum": [ "Off", "On" ] },
+						  "trigger_source":     { "type": "string", "description": "Static acquisition parameters camera_aravis.", "enum": [ "Software", "Line1", "Line2", "Line3", "Line4", "Line5" ] },
+						  "trigger_reference":  { "type": "string", "description": "Reference for trigger, e.g. roof-top LiDAR sensor, other camera, ..." },
+						  "sw_trigger_rate":    { "type": "float", "description": "Static acquisition parameters camera_aravis" },
+						  "optical_center_frame": { "type": "string", "description": "frame id of the camera (optical center of the camera, ref. for intrinsic camera calib.)" },
+						  "mtu":                  { "type": "int", "description": "max. transmission unit Ethernet" },
+						  "focus_position_m":     { "type": "float", "description": "Optional focus position, if available." },
+						  "hyp_mean_wavelength": { "type": "float array", "description": "optional if hyperspectral cameras: mean wavelength of the bands" },
+						  "area_scan_cam_hyp_fwhm": { "type": "float array", "description": "Array of all available FWHM"},
+						  "link_calibration_file":  { "type": "string", "description": "Opt. Calibration-file of the Makropixel-pattern: Link to calib. file" },
+						  "area_scan_cam_hyp_irradiance": { "type": "float array", "description": "Opt. Irradiance (dt.: Bestrahlungsstaerke)."}
+					   },
+					   "required": [ "sensor_type", "manufacturer", "model", "name", "time_stamp_accuracy", "time_sync_method", "trigger_method", "frame_id", "type", "capture_rate", "image_width", "image_height", "channel_number", "channel_space", "hyp_mean_wavelength" ]
+					  },
+					"merged_lidar": {
+				  "type": "object",
+				  "properties": {
+					"sensor_type":  { "type": "string", "enum": [ "rotating_lidar", "solid_state_lidar", "merged_lidar", "area_scan_cam", "hyperspectral_cam", "imu", "gps", "radar"]},
+					"manufacturer": { "type": "string", "description": "Add manufacturer of the LiDAR sensors that are merged here." },
+					"model":        { "type": "string" },
+					"ros_topics":   { "type": "string", "description": "ROS topics that are merged within this point cloud. " },
+					"freetext":     { "type": "string", "description": "e.g. diode 17 broken, potential disturbances due to moving sensor mounting points, etc." },
+					"time_stamp_accuracy": { "type": "float", "description": "Expected, minimum accuracy of the timestamps from all LiDAR sensors in s." },
+					"time_sync_method": { "type": "string", "description": "Ouster: Precision Time Protocol (PTP) sync on MuCAR3; Velodyne: PPS sync with GPS NMEA msg (Velodyne starts to count at top of the hour and reports microseconds past top of the hour, sync to top of the hour when NMEA msg and PPS signal available.)" },
+					  "trigger_method":   { "type": "string", "description": "hardware, software" },
+					  "firmware_version": { "type": "string" },
+					  "frame_id":         { "type": "string", "description": "Virtual sensor frame id that relates the merged_lidar cloud to a sensor coordinaten system or to the platform coordinate system." },
+					  "capture_rate":     { "type": "float", "description": "in Hz" },
+					  "reflectance":      { "type": "string", "description": "reflectance / intensity: 10%@200m" },
+					  "fov_restriction_angle_start_deg": { "type": "float", "description": "Example: sensor mounted on the side of a vehicle, points on vehicle contour are not relevant." },
+					  "fov_restriction_angle_end_deg": { "type": "float", "description": "Example: sensor mounted on the side of a vehicle, points on vehicle contour are not relevant." },
+					  "fov_restriction_ring": { "type": "string", "description": "field of view restriction ring (to be filtered in postprocessing?)." }
+					},
+					"required": [ "sensor_type", "manufacturer", "model", "name", "time_stamp_accuracy", "time_sync_method", "trigger_method", "frame_id", "type", "capture_rate", "reflectance"]
+				 },
+					"solid_state_lidar": {
+					  "type": "object",
+					  "properties": {
+						  "sensor_type":  { "type": "string", "description": "Predefined tags, area scan camera of type area_scan_cam." , "enum": [ "rotating_lidar", "solid_state_lidar", "merged_lidar", "area_scan_cam", "hyperspectral_cam", "imu", "gps", "radar"]},
+						  "manufacturer": { "type": "string" },
+						  "model":        { "type": "string" },
+						  "ros_topics":   { "type": "string", "description": "ROS topics published by the sensor. " },
+						  "freetext":     { "type": "string", "description": "e.g. diode 17 broken, potential disturbances due to moving sensor mounting points, etc." },
+						  "time_stamp_accuracy": { "type": "float", "description": "expected accuracy of timestamps in s." },
+						  "time_sync_method": { "type": "string", "description": "Ouster: Precision Time Protocol (PTP) sync possible; Velodyne: PPS sync with GPS NMEA msg (Velodyne starts to count at the top of the hour and reports the elapsed time in microseconds past the top of the hour, sync to top of the hour when NMEA msg and PPS signal available.)" },
+						  "trigger_method":   { "type": "string", "description": "hardware, software" },
+						  "firmware_version": { "type": "string" },
+						  "frame_id":         { "type": "string", "description": "frame id of extrinsic calibration" },
+						  "capture_rate":     { "type": "float", "description": "in Hz" },
+						  "fov_angle_h_deg":  { "type": "int", "description": "horizontal foV in degree"},
+						  "fov_angle_v_deg":  { "type": "int", "description": "vertical foV in degree"},
+						  "reflectance":      { "type": "string", "description": "Reflectance / intensity: 10%@200m."},
+						  "traj_type":        { "type": "string", "description": "Trajectory type.", "enum": [ "repetitive", "non-repetitive" ] },
+						  "scan_tech":        { "type": "string", "description": "Scanning technique: Flash (whole scene is captured at once), moving ray(it takes some time till the whole scene is captured by the moving ray. Hence longer integration time of packets/frames, results in a more dense scene representation)"},
+						  "no_returns_set":   { "type": "int", "description": "Number of Returns: 1,2,3." },
+						  "min_res_h_deg":    { "type": "float", "description": " Minimal possible resolution h: 0.4 x 0.4 in degree." },
+						  "min_res_v_deg":    { "type": "float", "description": "Minimal possible resolution v: 0.4 x 0.4 in degree." },
+						  "fov_restriction":  { "type": "string", "description": "Field of view restrictions." }
+					  },
+					  "required": [ "sensor_type", "manufacturer", "model", "name", "time_stamp_accuracy", "time_sync_method", "trigger_method", "frame_id", "type", "capture_rate", "fov_angle_h_deg", "fov_angle_v_deg", "reflectance", "traj_type", "scan_tech" ]
+					},
+					"localization": {
+					  "type": "object",
+					  "properties": {
+						"sensor_type":  { "type": "string", "description": "Predefined tags, imu." , "enum": [ "rotating_lidar", "solid_state_lidar", "merged_lidar", "area_scan_cam", "hyperspectral_cam", "imu", "gps", "radar"] },
+						"manufacturer": { "type": "string" },
+						"model":        { "type": "string" },
+						"ros_topics":   { "type": "string", "description": "ROS topics published by the sensor. " },
+						"freetext":     { "type": "string", "description": "e.g. diode 17 broken, potential disturbances due to moving sensor mounting points, etc." },
+						"time_stamp_accuracy": { "type": "float", "description": "expected accuracy of timestamps in s." },
+						"time_sync_method": { "type": "string", "description": "Time sync method of the sensor.)" },
+						"trigger_method":   { "type": "string", "description": "hardware, software" },
+						"firmware_version": { "type": "string" },
+						"frame_id":         { "type": "string", "description": "frame id of extrinsic calibration" },
+						"capture_rate":     { "type": "float", "description": "in Hz" },
+						"localization_type": { "type": "string" },
+						"imu_grade":        { "type": "string" },
+						"odometry_availability": { "type": "bool" },
+						"rtk_availability": { "type": "bool" }
+					  },
+					  "required": [ "sensor_type", "manufacturer", "model", "name", "time_stamp_accuracy", "time_sync_method", "trigger_method", "frame_id", "type", "capture_rate", "localization_type", "imu_grade", "odometry_availability", "rtk_availability" ]
+					}
+			},
+			  "labeling": {
+				"type": "object",
+				"properties": {
+					"provider": {"type": "string", "description": "Provider of the labeling information." },
+					"creation_time_utc": { "type": "string", "description": "creation time in format yyyy-mm-ddThh:mm:ss.ms." },
+					"policy_version": { "type": "string", "description": "Version of the labling policy." },
+					"freetext": { "type": "string" },
+					"labels_single_sensors": {
+					  "type": "object",
+					  "properties": {
+						"label_source_ros_topics": { "type": "string", "description": "input ROS topics for labeling process of sensors." },
+						"label_target_ros_topics": { "type": "string", "description": "output ROS topics with labeling information." }
+					  }
+					}
+				},
+				"required": [ "provider", "creation_time_utc", "policy_version" , "label_source_ros_topics", "label_target_ros_topics" ]
+			  }
+}

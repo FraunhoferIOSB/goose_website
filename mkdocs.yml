@@ -1,0 +1,53 @@
+site_name: GOOSE
+site_url: https://goose-dataset.de/docs/
+nav:
+    - GOOSE Framework:
+        - 'index.md'
+        - 'about.md'
+        - 'changelog.md'
+    - Data Format:
+      - 'dataset-structure.md'
+      - 'class-definitions.md'
+      - 'metadata.md'
+    - Platforms:
+        - 'platform-descriptions.md'
+        - 'mucar3.md'
+        - 'alice.md'
+        - 'spot.md'
+    - Getting Started:
+        - 'setup.md'
+        - 'examples.md'
+        - 'goose-db.md'
+    - GOOSE Competitions:
+        - '2d-semantic-segmentation-challenge.md'
+        - '2d-fine-grained-semantic-segmentation-challenge.md'
+        - '3d-semantic-segmentation-challenge.md'
+
+theme:
+  name: readthedocs
+  # highlight.js is shipped with the docs (extra_css/extra_javascript below)
+  # instead of being loaded from a CDN.
+  highlightjs: false
+extra_css:
+  - css/highlight-github.min.css
+extra_javascript:
+  - js/highlight.min.js
+  - js/highlight-init.js
+hooks:
+  - hooks.py
+extra:
+  # Base URL of the server that hosts the large downloads (dataset zips,
+  # example bagfiles, model weights under models/). Not part of this repo.
+  storage_url: https://storage.goose-dataset.de
+site_dir: doc
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.snippets
+  - pymdownx.keys

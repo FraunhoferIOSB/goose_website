@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+        <!-- SEO Meta Tags -->
+        <meta name="description" content="The GOOSE-Dataset is a Large-Scale Dataset for Perception in Unstructured Environments" />
+        <meta name="author" content="Raphael Hagmanns" />
+
+        <!-- OG Meta Tags to improve the way the post looks when you share the page on Facebook, Twitter, LinkedIn -->
+        <meta property="og:site_name" content="The GOOSE Dataset" /> <!-- website name -->
+        <meta property="og:site" content="https://goose-dataset.de/" /> <!-- website link -->
+        <meta property="og:title" content="The GOOSE Dataset" /> <!-- title shown in the actual shared post -->
+        <meta property="og:description" content="German Outdoor and Offroad Dataset: A Large-Scale Dataset for Perception in Unstructured Environments" /> <!-- description shown in the actual shared post -->
+        <meta property="og:image" content="https://goose-dataset.de/images/goose_logo_share.jpg" /> <!-- image link, make sure it's jpg -->
+        <meta property="og:url" content="https://goose-dataset.de/" /> <!-- where do you want your post to link to -->
+        <meta name="twitter:card" content="https://goose-dataset.de/images/goose_logo_share.jpg" /> <!-- to have large image post format in Twitter -->
+
+        <!-- Webpage Title -->
+        <title>Goose Dataset</title>
+        <!-- Styles -->
+        <link href="css/open-sans.css" rel="stylesheet" />
+        <link href="css/swiper.css" rel="stylesheet" />
+        <link href="css/magnific-popup.css" rel="stylesheet" />
+        <link href="vendor/fontawesome-6.4.2/css/all.min.css" rel="stylesheet" />
+        <link href="css/tailwind.css" rel="stylesheet" />
+
+
+        <!-- Favicon  -->
+        <link rel="icon" href="images/goose_logo_small.png" />
+    </head>
+    <body data-spy="scroll" data-target=".fixed-top">
+
+        <!-- Navigation -->
+        <nav class="navbar fixed-top">
+            <div class="container sm:px-4 lg:px-8 flex flex-wrap items-center justify-between lg:flex-nowrap">
+
+                <!-- Text Logo - Use this if you don't have a graphic logo -->
+                <!-- <a class="text-gray-800 font-semibold text-3xl leading-4 no-underline page-scroll" href="index.html">Pavo</a> -->
+
+                <!-- Image Logo -->
+                <a class="inline-block mr-4 py-0.5 text-xl whitespace-nowrap hover:no-underline focus:no-underline" href="index.html">
+                    <img src="images/goose_logo.png" alt="alternative" class="h-8" />
+                </a>
+
+                <button class="background-transparent rounded text-xl leading-none hover:no-underline focus:no-underline lg:hidden lg:text-gray-400" type="button" data-toggle="offcanvas">
+                    <span class="navbar-toggler-icon inline-block w-8 h-8 align-middle"></span>
+                </button>
+
+                <div class="navbar-collapse offcanvas-collapse lg:flex lg:flex-grow lg:items-center" id="navbarsExampleDefault">
+                    <ul class="pl-0 mt-3 mb-2 ml-auto flex flex-col list-none lg:mt-0 lg:mb-0 lg:flex-row">
+                        <li>
+                            <a class="nav-link page-scroll active" href="#header">Overview <span class="sr-only">(current)</span></a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="#demo">Demo</a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="#timeline">Timeline</a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="#features">Features</a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="#documentation">Documentation</a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="#publication">Publications</a>
+                        </li>
+                    </ul>
+                </div> <!-- end of navbar-collapse -->
+            </div> <!-- end of container -->
+        </nav> <!-- end of navbar -->
+        <!-- end of navigation -->
+
+        <!-- Header -->
+        <header id="header" class="header text-center py-16 md:pt-32 lg:text-left xl:pt-32">
+            <div class="container relative px-4 sm:px-8 lg:grid">
+                <img src="images/goose_with_subline.png" class="mx-auto" alt="alternative" />
+                <!-- <div class="absolute inset-0 bg-gray-700 opacity-60 rounded-md"></div>
+                     <div class="absolute inset-0 flex items-center justify-center">
+                     <h1 class="text-3xl font-bold">
+                     <span style="color: #46a1d9">GOOSE</span>
+                     <span style="color: #179c7d">Dataset</span>
+                     </h1>
+                     </div> -->
+            </div>
+            <div class="container px-4 sm:px-8 lg:grid lg:grid-cols-2 gap-x-12">
+                <div class="mb-8 mt-16 lg:mt-40 xl:mt-40 xl:mr-12">
+                    <h2 class="h2-large mb-5">A Large-Scale Dataset for Perception in Unstructured Environments</h2>
+                    <p class="p-large mb-8">GOOSE - the German Outdoor and Offroad Dataset - is a modern dataset specification and accompanying off-road dataset. In contrast to existing datasets, the focus is on <b>unstructured off-road environments</b> as well as on a broad support for different platforms and applications in the fields of mobile robotics and deep learning. The data is published under the <a class="text-[#594cda]" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a> license and contains annotated point clouds, segmentation masks from RGB and NIR images, as well as accurate localization.</p>
+                    <a class="btn-solid-lg-extra btn-solid-lg align-top" href="https://www.codabench.org/competitions/14257/">
+                        <span class="text-lg">Participate in Fine-Grained 2D Challenge<sup>NEW!</sup></span> </br> <span class="text-sm">2D Fine-Grained Segmentation Challenge on Codabench</span>
+                    </a><br>
+                    <a class="btn-solid-lg-extra btn-solid-lg align-top" href="https://www.codabench.org/competitions/5743/">
+                        <span class="text-lg">Participate in 2D Challenge</span> </br> <span class="text-sm">2D Semantic Segmentation Challenge on Codabench</span>
+                    </a><br>
+                    <a class="btn-solid-lg-extra btn-solid-lg align-top" href="https://www.codabench.org/competitions/5745/">
+                        <span class="text-lg">Participate in 3D Challenge</span> </br> <span class="text-sm">3D Semantic Segmentation Challenge on Codabench</span>
+                    </a><br>
+                    <a class="btn-solid-lg-extra btn-solid-lg align-top" href="docs/setup/#download-dataset">
+                        <span class="text-lg">Download Dataset</span> </br> <span class="text-sm">ZIP files with ground truth data</span>
+                    </a><br>
+                    <a class="btn-solid-lg-extra btn-solid-lg align-top" href="https://goosedb.uni-koblenz.de/">
+                        <span class="text-lg">Access Database</span> </br> <span class="text-sm">Search and download sequences with metadata</span>
+                    </a>
+                </div>
+            <div id="carouselDarkVariant" class="relative" data-twe-carousel-init data-twe-ride="carousel">
+            <!-- Carousel items -->
+            <div
+                class="relative align-middle mt-20 w-full mb-0 overflow-hidden after:clear-both after:block after:content-['']">
+                <!-- First item -->
+                <div
+                class="relative float-left -mr-[100%] w-full !transform-none opacity-0 transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
+                data-twe-carousel-fade
+                data-twe-carousel-item
+                data-twe-carousel-active>
+                <img
+                    src="images/mucar_cropped_uphill_border_cut.png"
+                    class="block w-full"
+                    alt="MuCar-v3" />
+                </div>
+                <!-- Second item -->
+                <div
+                class="relative float-left -mr-[100%] hidden w-full !transform-none opacity-0 transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
+                data-twe-carousel-fade
+                data-twe-carousel-item>
+                <img
+                    src="images/alice_cropped.png"
+                    class="block w-full"
+                    alt="Alice" />
+                </div>
+                <!-- Third item -->
+                <div
+                class="relative float-left -mr-[100%] hidden w-full !transform-none opacity-0 transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
+                data-twe-carousel-fade
+                data-twe-carousel-item>
+                <img
+                    src="images/spot.png"
+                    class="block w-full"
+                    alt="Spot" />
+                </div>
+            </div>
+
+    <!-- Container for controls and indicators -->
+    <div class="relative mb-20 mt-0 left-0 right-0 flex justify-between items-center">
+        <!-- Carousel controls - prev item-->
+        <button
+            class="flex items-center justify-center p-4 text-black opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-black hover:opacity-90 focus:text-black focus:opacity-90 motion-reduce:transition-none"
+            type="button"
+            data-twe-target="#carouselDarkVariant"
+            data-twe-slide="prev">
+            <span class="inline-block h-8 w-8 dark:grayscale">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="h-6 w-6">
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </span>
+            <span class="sr-only">Previous</span>
+        </button>
+
+        <!-- Carousel indicators -->
+        <div class="flex justify-center space-x-2">
+            <button
+                data-twe-target="#carouselDarkVariant"
+                data-twe-slide-to="0"
+                data-twe-carousel-active
+                class="h-[3px] w-[30px] bg-black opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)]"
+                aria-current="true"
+                aria-label="Slide 1"></button>
+            <button
+                data-twe-target="#carouselDarkVariant"
+                data-twe-slide-to="1"
+                class="h-[3px] w-[30px] bg-black opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)]"
+                aria-label="Slide 2"></button>
+            <button
+                data-twe-target="#carouselDarkVariant"
+                data-twe-slide-to="2"
+                class="h-[3px] w-[30px] bg-black opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)]"
+                aria-label="Slide 3"></button>
+        </div>
+
+        <!-- Carousel controls - next item-->
+        <button
+            class="flex items-center justify-center p-4 text-black opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-black hover:opacity-90 focus:text-black focus:opacity-90 motion-reduce:transition-none"
+            type="button"
+            data-twe-target="#carouselDarkVariant"
+            data-twe-slide="next">
+            <span class="inline-block h-8 w-8 dark:grayscale">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="h-6 w-6">
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </span>
+            <span class="sr-only">Next</span>
+        </button>
+    </div>
+            </div>
+                <!-- <div class="mb-8 mt-32 lg:mt-40 xl:mt-40 xl:mr-12">
+                     <img class="inline" src="images/mucar_cropped_uphill_border_cut.png" alt="alternative" />
+                     </div> -->
+            </div> <!-- end of container -->
+        </header> <!-- end of header -->
+        <!-- end of header -->
+
+        <div class="container pb-8 px-4 sm:px-8 xl:px-16 xl:pr-40 xl:pl-40">
+                <img src="images/logos/goose_logos_wide.png" alt="Logos" class="">
+        </div>
+
+
+        <div id="timeline" class="pt-14 pb-8 ">
+
+        <h2 class="h2-large pb-8 mb-5 mt-5 text-center">Timeline</h2>
+
+        <div class="container px-4 sm:px-8 xl:px-4">
+            <ol class="items-start sm:flex">
+                <li class="relative mb-6 sm:mb-0">
+                    <div class="flex items-center">
+                        <div class="z-10 flex items-center justify-center w-8 h-8 timeline rounded-full ring-0 sm:ring-8 ring-white shrink-0">
+                            <svg class="w-3.5 h-3.5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                            </svg>
+                        </div>
+                        <div class="sm:flex w-full bg-gray-300 h-0.5"></div>
+                    </div>
+                    <div class="mt-3 sm:pe-8">
+                        <h3 class="text-lg font-semibold text-gray-900">Documentation</h3>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-600">Released in September 2023</time>
+                        <p class="text-base font-normal text-gray-500">Basic platform <a class="text-[#594cda]" href="docs/">documentation</a>, training examples and pretrained weights.</p>
+                    </div>
+                </li>
+                <li class="relative mb-6 sm:mb-0">
+                    <div class="flex items-center">
+                        <div class="z-10 flex items-center justify-center w-8 h-8 timeline rounded-full ring-0 sm:ring-8 ring-white shrink-0">
+                            <svg class="w-3.5 h-3.5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                            </svg>
+                        </div>
+                        <div class="hidden sm:flex w-full bg-gray-300 h-0.5"></div>
+                    </div>
+                    <div class="mt-3 sm:pe-8">
+                        <h3 class="text-lg font-semibold text-gray-900">Annotated Data</h3>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-600">Released in March 2024</time>
+                        <p class="text-base font-normal text-gray-500"><a class="text-[#594cda]" href="docs/setup/#download-dataset">ZIP</a> files of training set including annotated RGB images and 3D Pointclouds.</p>
+                    </div>
+                </li>
+                <li class="relative mb-6 sm:mb-0">
+                    <div class="flex items-center">
+                        <div class="z-10 flex items-center justify-center w-8 h-8 timeline rounded-full ring-0 sm:ring-8 ring-white shrink-0">
+                            <svg class="w-3.5 h-3.5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                            </svg>
+                        </div>
+                        <div class="hidden sm:flex w-full bg-gray-300 h-0.5"></div>
+                    </div>
+                    <div class="mt-3 sm:pe-8">
+                        <h3 class="text-lg font-semibold text-gray-900">Metadata Database</h3>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-500">Released in May 2024</time>
+                        <p class="text-base font-normal text-gray-500">Metadata <a class="text-[#594cda]" href="https://goosedb.uni-koblenz.de/">bagfiles</a> containing entire sequences with additional sensor raw data.</p>
+                    </div>
+                </li>
+                <li class="relative mb-6 sm:mb-0">
+                    <div class="flex items-center">
+                        <div class="z-10 flex items-center justify-center w-8 h-8 timeline rounded-full ring-0 sm:ring-8 ring-white shrink-0">
+                            <svg class="w-3.5 h-3.5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                            </svg>
+                        </div>
+                        <div class="hidden sm:flex w-full bg-gray-300 h-0.5"></div>
+                    </div>
+                    <div class="mt-3 sm:pe-8">
+                        <h3 class="text-lg font-semibold text-gray-900">Additional Plaforms</h3>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-500">Released in Oct. 2024</time>
+                        <p class="text-base font-normal text-gray-500"><a class="text-[#594cda]" href="docs/setup/#goose-ex">Additional data</a> release from an excavator and a legged robot.</p>
+                    </div>
+                </li>
+                <li class="relative mb-6 sm:mb-0">
+                    <div class="flex items-center">
+                        <div class="z-10 flex items-center justify-center w-8 h-8 timeline rounded-full ring-0 sm:ring-8 ring-white shrink-0">
+                            <svg class="w-3.5 h-3.5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                            </svg>
+                        </div>
+                        <div class="hidden sm:flex w-full bg-gray-300 h-0.5"></div>
+                    </div>
+                    <div class="mt-3 sm:pe-8">
+                        <h3 class="text-lg font-semibold text-gray-900">Challenge</h3>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-500">Released in Feb. 2025</time>
+                        <p class="text-base font-normal text-gray-500">Setup of <a class="text-[#594cda]" href="https://www.codabench.org/competitions/5743/">2D</a> & <a class="text-[#594cda]" href="https://www.codabench.org/competitions/5745/">3D semantic segmentation challenge</a> leaderboard.</p>
+                    </div>
+                </li>
+                <li class="relative mb-6 sm:mb-0">
+                    <div class="flex items-center">
+                        <div class="z-10 flex items-center justify-center w-8 h-8 timeline rounded-full ring-0 sm:ring-8 ring-white shrink-0">
+                            <svg class="w-3.5 h-3.5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
+                            </svg>
+                        </div>
+                        <div class="hidden sm:flex w-full bg-gray-300 h-0.5"></div>
+                    </div>
+                    <div class="mt-3 sm:pe-8">
+                        <h3 class="text-lg font-semibold text-gray-900">Challenge</h3>
+                        <time class="block mb-2 text-sm font-normal leading-none text-gray-500">Released in March 2026</time>
+                        <p class="text-base font-normal text-gray-500">Setup of a <a class="text-[#594cda]" href="https://www.codabench.org/competitions/14257/">Fine-grained 2D semantic segmentation challenge</a> leaderboard.</p>
+                    </div>
+                </li>
+            </ol>        
+        </div>
+        </div>
+
+        <!-- Introduction -->
+        <div id="demo" class="pt-14 pb-8 text-center">
+            <div class="container px-4 sm:px-8 xl:px-4">
+                <h2 class="h2-large mb-5 mt-5">Demo</h2>
+
+                <p class="mb-4 text-gray-800 text-xl leading-10 lg:max-w-5xl lg:mx-auto">The sequences were recorderd under different terrain and weather conditions to allow for a variety of applications.</p>
+                <div class="container px-4 sm:px-8 lg:grid">
+                    <img src="images/goose_example_data_2.png" class="mx-auto" alt="alternative" />
+                </div>
+
+                <div class="container px-4 sm:px-8 lg:grid mt-8">
+                    <video class="w-full border-4" controls>
+                        <source src="images/goose.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+        <!-- end of introduction -->
+
+
+        <!-- Features -->
+        <div id="features" class="cards-1">
+            <div class="container px-4 sm:px-8 xl:px-4">
+
+                <h2 class="h2-large mb-5">Features</h2>
+
+                <!-- Card -->
+                <div class="card">
+                    <div class="card-image">
+                        <i class="fa-solid fa-robot fa-2xl" style="color: #594cda;"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Rich Annotations</h5>
+                        <p class="mb-4">Instance-segmented RGB/NIR images correspond to pointwise annotated pointclouds from multiple LiDARs.</p>
+                    </div>
+                </div>
+                <!-- end of card -->
+
+                <!-- Card -->
+                <div class="card">
+                    <div class="card-image">
+                        <i class="fa-solid fa-robot fa-2xl" style="color: #594cda;"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Lots of Metadata</h5>
+                        <p class="mb-4">Additional data such as localization, additional camera views and raw sensor data from the whole sequence.</p>
+                    </div>
+                </div>
+                <!-- end of card -->
+
+                <!-- Card -->
+                <div class="card">
+                    <div class="card-image">
+                        <i class="fa-solid fa-robot fa-2xl" style="color: #594cda;"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Ready for Robotics</h5>
+                        <p class="mb-4">Ready-to-use for robotics development: We provide ROS-bags, code snippets and an extensive documentation.</p>
+                    </div>
+                </div>
+                <!-- end of card -->
+
+                <!-- Card -->
+                <div class="card">
+                    <div class="card-image">
+                        <i class="fa-solid fa-robot fa-2xl" style="color: #594cda;"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Consistent Ontology</h5>
+                        <p class="mb-4">Well defined onotology to be easily extended or used with other datasets.</p>
+                    </div>
+                </div>
+                <!-- end of card -->
+
+                <!-- Card -->
+                <div class="card">
+                    <div class="card-image">
+                        <i class="fa-solid fa-robot fa-2xl" style="color: #594cda;"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Extensible</h5>
+                        <p class="mb-4">Anyone can contribute data to the GOOSE database server using a well-defined scheme.</p>
+                    </div>
+                </div>
+                <!-- end of card -->
+
+                <!-- Card -->
+                <div class="card">
+                    <div class="card-image">
+                        <i class="fa-solid fa-robot fa-2xl" style="color: #594cda;"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Large Scale</h5>
+                        <p class="mb-4">15000 image and point cloud frames in various environments.</p>
+                    </div>
+                </div>
+                <!-- end of card -->
+
+            </div> <!-- end of container -->
+        </div> <!-- end of cards-1 -->
+
+        <!-- Statistics -->
+        <div class="counter">
+            <div class="container px-4 sm:px-8">
+
+                <!-- Counter -->
+                <div id="counter">
+                    <div class="cell">
+                        <div class="counter-value number-count" data-count="15000">1</div>
+                        <p class="counter-info">Annotated Frames</p>
+                    </div>
+                    <div class="cell">
+                        <div class="counter-value number-count" data-count="64">1</div>
+                        <p class="counter-info">Classes</p>
+                    </div>
+                    <div class="cell">
+                        <div class="counter-value number-count" data-count="3">1</div>
+                        <p class="counter-info">Robotic Platforms</p>
+                    </div>
+                    <div class="cell">
+                        <div class="counter-value number-count" data-count="41">1</div>
+                        <p class="counter-info">Hours of Recorded Data</p>
+                    </div>
+                    <div class="cell">
+                        <div class="counter-value number-count" data-count="356">1</div>
+                        <p class="counter-info">Sequences</p>
+                    </div>
+                </div>
+                <!-- end of counter -->
+
+            </div> <!-- end of container -->
+        </div> <!-- end of counter -->
+        <!-- end of features -->
+        <div id="documentation" class="pt-4 pb-14 text-center">
+            <div class="container px-4 sm:px-8 xl:px-4">
+                <h2 class="h2-large mb-5">Documentation</h2>
+                <p class="mb-4 text-gray-800 text-xl leading-10 lg:max-w-5xl lg:mx-auto">We provide extensive documentation for the dataset, including the labeling policy, code snippets, platform descriptions, calibration data, etc.</p>
+                <a class="btn-solid-lg" href="docs/"></i>Access Documentation</a>
+            </div> <!-- end of container -->
+        </div>
+
+        <div id="publication" class="pt-4 pb-14 text-center">
+            <div class="container px-4 sm:px-8 xl:px-4">
+                <h2 class="h2-large mb-5">Publications</h2>
+                <p class="mb-4 text-gray-800 text-xl leading-10 lg:max-w-5xl lg:mx-auto">If you use the GOOSE Datasets in your work, please consider citing the following publications:</p>
+                <a class="btn-solid-lg" href="https://arxiv.org/abs/2310.16788"></i>GOOSE Publication</a>
+                <a class="btn-solid-lg" href="https://arxiv.org/pdf/2409.18788"></i>GOOSE-Ex Publication</a>
+                <div class="relative max-w-4xl mx-auto mt-8">
+                    <div class="bg-gray-700 text-white p-4 rounded-md">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Bibtex</span>
+                            <button onclick="copyClipboard()" class="code bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1 rounded-md">
+                                Copy
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto text-left">
+                            <pre class="text-gray-300">
+                        <code id="bibtex">
+@inproceedings{goose-dataset,
+    author = {Peter Mortimer and Raphael Hagmanns and Miguel Granero
+              and Thorsten Luettel and Janko Petereit and Hans-Joachim Wuensche},
+    title = {The GOOSE Dataset for Perception in Unstructured Environments},
+    url={https://arxiv.org/abs/2310.16788},
+    conference={Proceedings of IEEE International Conference on Robotics and Automation (ICRA)},
+    year = {2024}
+}
+
+@inproceedings{goose-ex-dataset,
+    author = {Raphael Hagmanns and Peter Mortimer and Miguel Granero
+              and Thorsten Luettel and Janko Petereit},
+    title = {Excavating in the Wild: The GOOSE-Ex Dataset for Semantic Segmentation},
+    url={https://arxiv.org/abs/2409.18788},
+    conference={Proceedings of IEEE International Conference on Robotics and Automation (ICRA)},
+    year = {2025}
+} </code>
+                </pre>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- end of container -->
+        </div>
+
+
+        <!-- end of statistics -->
+        <div class="bg-gray">
+            <div class="container mx-auto py-8">
+                    <h2 class="mb-12 text-center lg:max-w-xl lg:mx-auto">Contributors</h2>
+                    <p class="mb-4 text-gray-800 text-xl leading-10 lg:max-w-5xl lg:mx-auto text-center">GOOSE is a project of Fraunhofer IOSB, UniBW Munich and University of Koblenz.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+                        <!-- Contributor Card 1 -->
+                        <div class="bg-white p-3 shadow-md rounded-md">
+                            <div class="relative aspect-w-1 aspect-h-1 overflow-hidden rounded-full border-8 border-transparent">
+                                <img src="images/contributors/raphael.jpg" alt="Contributor 1" class="object-cover w-full h-full">
+                            </div>
+                            <h3 class="text-base mt-2 text-center">Raphael Hagmanns</h3>
+                            <p class="text-center"> Fraunhofer IOSB <br> <a href="mailto:raphael.hagmanns@iosb.fraunhofer.de"><i class="fa-solid fa-envelope"></i></a></p>
+                        </div>
+                        <div class="bg-white p-3 shadow-md rounded-md">
+                            <div class="relative aspect-w-1 aspect-h-1 overflow-hidden rounded-full border-8 border-transparent">
+                                <img src="images/contributors/peter.jpg" alt="Contributor 2" class="object-cover w-full h-full">
+                            </div>
+                            <h3 class="text-base mt-2 text-center">Peter Mortimer </h3>
+                            <p class="text-center"> UniBW Munich <br> <a href="mailto:peter.mortimer@unibw.de"><i class="fa-solid fa-envelope"></i></a></p>
+                        </div>
+                        <div class="bg-white p-3 shadow-md rounded-md">
+                            <div class="relative aspect-w-1 aspect-h-1 overflow-hidden rounded-full border-8 border-transparent">
+                                <img src="images/contributors/miguel.jpg" alt="Contributor 3" class="object-cover w-full h-full">
+                            </div>
+                            <h3 class="text-base mt-2 text-center">Miguel Granero</h3>
+                            <p class="text-center"> Fraunhofer IOSB <br> <a href="mailto:miguel.granero@iosb.fraunhofer.de"><i class="fa-solid fa-envelope"></i></a></p>
+                        </div>
+                        <div class="bg-white p-3 shadow-md rounded-md">
+                            <div class="relative aspect-w-1 aspect-h-1 overflow-hidden rounded-full  border-8 border-transparent">
+                                <img src="images/contributors/maxi.jpg" alt="Contributor 4" class="object-cover w-full h-full">
+                            </div>
+                            <h3 class="text-base mt-2 text-center">Maximilian Breibach</h3>
+                            <p class="text-center"> University of Koblenz<br> <a href="mailto:mbreibach@uni-koblenz.de"><i class="fa-solid fa-envelope"></i></a></p>
+                        </div>
+                        <div class="bg-white p-3 shadow-md rounded-md">
+                            <div class="relative aspect-w-1 aspect-h-1 overflow-hidden rounded-full  border-8 border-transparent">
+                                <img src="images/contributors/janko.jpg" alt="Contributor 5" class="object-cover w-full h-full">
+                            </div>
+                            <h3 class="text-base mt-2 text-center">Janko Petereit</h3>
+                            <p class="text-center"> Fraunhofer IOSB<br> <a href="mailto:janko.petereit@iosb.fraunhofer.de"><i class="fa-solid fa-envelope"></i></a></p>
+                        </div>
+                        <div class="bg-white p-3 shadow-md rounded-md">
+                            <div class="relative aspect-w-1 aspect-h-1 overflow-hidden rounded-full  border-8 border-transparent">
+                                <img src="images/contributors/anselm.jpg" alt="Contributor 6" class="object-cover w-full h-full">
+                            </div>
+                            <h3 class="text-base mt-2 text-center">Anselm von Gladiß</h3>
+                            <p class="text-center"> University of Koblenz<br> <a href="mailto:vongladiss@uni-koblenz.de"><i class="fa-solid fa-envelope"></i></a></p>
+                        </div>
+                        <div class="bg-white p-3 shadow-md rounded-md">
+                            <div class="relative aspect-w-1 aspect-h-1 overflow-hidden rounded-full  border-8 border-transparent">
+                                <img src="images/contributors/thorsten.jpg" alt="Contributor 7" class="object-cover w-full h-full">
+                            </div>
+                            <h3 class="text-base mt-2 text-center">Thorsten Lüttel </h3>
+                            <p class="text-center"> UniBW Munich <br> <a href="mailto:thorsten.luettel@unibw.de"><i class="fa-solid fa-envelope"></i></a></p>
+                        </div>
+                    </div>
+
+                </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="copyright">
+            <div class="container px-4 sm:px-8 lg:grid lg:grid-cols-3">
+                <ul class="mb-4 list-unstyled p-small">
+                    <li class="mb-2"><a href="terms.html">Publishing Notes</a></li>
+                    <li class="mb-2"><a href="privacy.html">Data Protection Policy</a></li>
+                </ul>
+                <p class="pb-2 p-small statement">Copyright © <a href="#https://iosb.fraunhofer.de" class="no-underline">Fraunhofer IOSB</a></p>
+
+            </div>
+
+        <!-- end of container -->
+        </div> <!-- end of copyright -->
+        <!-- end of copyright -->
+
+        <!-- Scripts -->
+        <script src="js/jquery.min.js"></script> <!-- jQuery for JavaScript plugins -->
+        <script src="js/jquery.easing.min.js"></script> <!-- jQuery Easing for smooth scrolling between anchors -->
+        <script src="js/jquery.magnific-popup.js"></script> <!-- Magnific Popup for lightboxes -->
+        <script src="js/scripts.js"></script> <!-- Custom scripts -->
+        <script type="text/javascript" src="js/tw-elements.umd.min.js"></script>
+
+    </body>
+</html>
